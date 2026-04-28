@@ -1,0 +1,26 @@
+[project]
+name = "tfrecord"
+version = "0.1.0"
+description = "A lightweight, TensorFlow‑free implementation of the TFRecord format, written in Rust with Python bindings."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []
+
+[build-system]
+requires = ["maturin>=1.10.2,<2", "protoletariat"]
+build-backend = "maturin"
+
+[tool.uv]
+cache-keys = [{file = "pyproject.toml"}, {file = "Cargo.toml"}, {file = "**/*.rs"}]
+
+[tool.maturin]
+python-source = "python"
+
+[dependency-groups]
+dev = [
+    "orjson>=3.11.5",
+    "protoletariat>=3.3.10",
+    "pytest>=8.4.2",
+    "tensorflow>=2.20.0",
+    "tqdm>=4.67.1",
+]
